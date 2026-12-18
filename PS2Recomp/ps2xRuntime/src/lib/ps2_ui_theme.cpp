@@ -30,6 +30,11 @@ namespace ps2_ui
                 f.ui = load("bahnschrift.ttf");
                 f.mono = load("consola.ttf");
             }
+            // The three fonts above ship with Windows; elsewhere (a Wine prefix, for one) all slots would stay null
+            // and screens that dereference them directly would crash on the first frame. ImGui's built-in font is
+            // the documented last resort.
+            if (!f.plain)
+                f.plain = ImGui::GetIO().Fonts->AddFontDefault();
             if (!f.ui)
                 f.ui = f.plain;
             if (!f.mono)
